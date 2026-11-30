@@ -31,7 +31,7 @@
     <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
     <assertj.version>3.27.7</assertj.version>
     <archunit.version>1.5.1</archunit.version>
-    <ical4j.version>4.4.0</ical4j.version>
+    <ical4j.version>4.5.0</ical4j.version>
 
     <!-- SonarQube Cloud analysis (CI-based, via sonar-maven-plugin). The Maven scanner does
          NOT read sonar-project.properties; all analysis parameters live here. -->
