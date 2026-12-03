@@ -13,7 +13,7 @@ RUN bun run css:build
 # Output: /app/src/main/resources/META-INF/resources/calit.css
 
 # --- Build stage: BellSoft Liberica JDK 27 + the Maven wrapper (no Maven in the image) ---
-FROM bellsoft/liberica-runtime-container:jdk-27-musl@sha256:c1d17c52767da17573435309196dfcfd59e76f4936b5cc2c378d2a2a1657652d AS build
+FROM bellsoft/liberica-runtime-container:jdk-27-musl@sha256:94e112a1d44722251818284527b023db5da22006aa72bc20fc2f806fd162d1b0 AS build
 WORKDIR /build
 
 # Warm the dependency cache on the POM first so source-only edits don't re-download everything.
@@ -35,7 +35,7 @@ RUN --mount=type=cache,target=/root/.m2 \
 # freetype/fontconfig stack AWT card rendering needs must be COPYed in from an image that has
 # them. Reuses the jdk-27-musl image the build stage already pulls, so no new image enters the
 # build (already pinned above, already layer-cached).
-FROM bellsoft/liberica-runtime-container:jdk-27-musl@sha256:c1d17c52767da17573435309196dfcfd59e76f4936b5cc2c378d2a2a1657652d AS fontstack
+FROM bellsoft/liberica-runtime-container:jdk-27-musl@sha256:94e112a1d44722251818284527b023db5da22006aa72bc20fc2f806fd162d1b0 AS fontstack
 # Package versions deliberately UNPINNED here. Pinning the base image above by digest does NOT
 # pin these apk packages -- apk add resolves against the live Alpaquita repo at build time
 # regardless. Left floating on purpose: freetype/fontconfig are CVE-rich C font parsers, so
