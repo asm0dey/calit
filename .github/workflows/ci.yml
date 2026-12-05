@@ -26,6 +26,10 @@ jobs:
     # Fork PRs are built by fork-ci.yml, which runs the same steps without secrets and hands its
     # output to sonar-fork.yml. Keep the two build step lists in sync.
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork }}
+    outputs:
+      # Lets diff-coverage-comment skip the download when there is no artifact, instead of
+      # leaving an "Artifact not found" error annotation on every PR without Java changes.
+      has-diff-coverage: ${{ steps.diff-coverage-upload.outputs.artifact-id != '' }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v7
@@ -81,6 +85,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload diff coverage for the PR comment
+        id: diff-coverage-upload
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@v7
         with:
@@ -182,8 +187,9 @@ jobs:
     permissions:
       pull-requests: write
     steps:
+      # No artifact (no measured Java lines changed): skip, and the comment step clears any earlier report.
       - name: Download the report
-        continue-on-error: true # no artifact: the comment step clears any earlier report
+        if: ${{ needs.test.outputs.has-diff-coverage == 'true' }}
         uses: actions/download-artifact@v8
         with:
           name: diff-coverage
