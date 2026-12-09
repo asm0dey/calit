@@ -39,7 +39,7 @@ final class GuestBookingFixture {
             // honeypot left blank (human)
             .formParam(
                     // honeypot left blank (human)
-            "website",
+                    "website",
                     "")
             .when()
             .post("/" + OWNER_USERNAME + "/" + slug);

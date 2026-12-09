@@ -370,7 +370,7 @@ class AdminDurationsFormTest {
             // the blank spare
             .formParam(
                     // the blank spare
-            "defaultRow",
+                    "defaultRow",
                     "1")
             .when()
             .post("/me/meeting-types/" + id + "/durations")
@@ -388,7 +388,7 @@ class AdminDurationsFormTest {
             // past the end
             .formParam(
                     // past the end
-            "defaultRow",
+                    "defaultRow",
                     "99")
             .when()
             .post("/me/meeting-types/" + id + "/durations")
