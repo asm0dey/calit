@@ -314,7 +314,7 @@ class CohostManageTest {
             // collides with the type admin already co-hosts
             .formParam(
                     // collides with the type admin already co-hosts
-            "slug",
+                    "slug",
                     slug)
             .formParam("durationMinutes", "30")
             .formParam("minNoticeMinutes", "0")

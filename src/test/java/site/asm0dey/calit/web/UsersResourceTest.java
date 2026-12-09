@@ -123,7 +123,7 @@ class UsersResourceTest {
             // reserved + uppercase
             .formParam(
                     // reserved + uppercase
-            "tempPassword",
+                    "tempPassword",
                     "Temp-pw-12345")
             .when()
             .post("/me/users")

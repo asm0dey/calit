@@ -180,7 +180,7 @@ class GuestBookingFlowTest {
             // drop bob, add cyd
             .formParam(
                     // drop bob, add cyd
-            "guests",
+                    "guests",
                     "ana@example.com, cyd@example.com")
             .when()
             .post("/booking/" + manageToken + "/edit-details")

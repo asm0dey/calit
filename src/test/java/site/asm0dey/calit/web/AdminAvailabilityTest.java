@@ -21,7 +21,7 @@ class AdminAvailabilityTest {
             // empty = global
             .formParam(
                     // empty = global
-            "meetingTypeId",
+                    "meetingTypeId",
                     "")
             .when()
             .post("/me/availability")

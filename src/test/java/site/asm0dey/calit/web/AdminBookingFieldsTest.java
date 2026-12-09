@@ -69,7 +69,7 @@ class AdminBookingFieldsTest {
             // empty = global
             .formParam(
                     // empty = global
-            "meetingTypeId",
+                    "meetingTypeId",
                     "")
             .when()
             .post("/me/booking-fields")

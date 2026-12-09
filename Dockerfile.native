@@ -37,14 +37,14 @@ RUN --mount=type=cache,target=/root/.m2 \
 # JDK font manager fails to initialise ("Fontconfig head is null"), and that breaks Font.createFont
 # even for a TTF embedded in the binary. Packages deliberately unpinned, same reasoning as the
 # fontstack stage in Dockerfile (CVE-rich C parsers; Trivy + the CI smoke test gate the result).
-FROM bellsoft/alpaquita-linux-base:stream-musl@sha256:ebfaacb52fa7800e15dc5447946a0e5bda24f5c2635a507e96b9ac92b1014590 AS fontstack
+FROM bellsoft/alpaquita-linux-base:stream-musl@sha256:40bbef4bb02519a1f8065886c2edac21d862cca45edfb9fa90fbb53944e436b0 AS fontstack
 RUN apk add --no-cache freetype fontconfig font-dejavu-core && fc-cache -f
 
 # --- Runtime stage: BellSoft hardened distroless Alpaquita musl — no shell, no apk, just the binary ---
 # The base already ships musl and libz.so.1 (the binary links it). No ca-certificates: a native
 # image uses the JDK trust store captured at build time, not the system CA bundle (same as the
 # JVM image, whose distroless base has none either).
-FROM bellsoft/hardened-base:distroless-musl@sha256:a7367d749b667a9b0aeee3bd8b7204eb485a065890f3e02f774b2183f7856a2d AS runtime
+FROM bellsoft/hardened-base:distroless-musl@sha256:65ae31ee9eef1f9d9765b5a8696172a6cb23bd71473be79d8cb3de5a088d0bc4 AS runtime
 WORKDIR /app
 # Only the SONAMEs libfontmanager.so's NEEDED entries reference; see Dockerfile for why.
 COPY --from=fontstack \

@@ -196,8 +196,9 @@ public class PrivacyService {
 
         List<Long> ownerIds = rows.stream().map(r -> r.ownerId).distinct().toList();
         var channelsWereUsed = NotificationChannel.count("ownerId in ?1", ownerIds) > 0;
-        var report = new ErasureReport(google, channelsWereUsed, /* mail already delivered */
-        true);
+        var report = new ErasureReport(google, channelsWereUsed,
+                /* mail already delivered */
+                true);
         // Proof of handling: one log line, booking id plus per-destination outcome. No erasure_log
         // table until an operator actually needs an audit trail (ponytail).
         Log.infof(

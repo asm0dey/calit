@@ -58,12 +58,12 @@ class AdminDateOverridesTest {
             // empty = global
             .formParam(
                     // empty = global
-            "meetingTypeId",
+                    "meetingTypeId",
                     "")
             // one window 10:00–14:00
             .formParam(
                     // one window 10:00–14:00
-            "windowStart",
+                    "windowStart",
                     "10:00")
             .formParam("windowEnd", "14:00")
             .when()

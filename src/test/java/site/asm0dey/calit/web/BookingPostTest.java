@@ -170,12 +170,12 @@ class BookingPostTest {
             // required custom field populated
             .formParam(
                     // required custom field populated
-            "answers.company",
+                    "answers.company",
                     "Acme Corp")
             // honeypot left blank (human)
             .formParam(
                     // honeypot left blank (human)
-            "website",
+                    "website",
                     "")
             .when()
             .post("/bob/confirm-type")
@@ -289,7 +289,7 @@ class BookingPostTest {
             // honeypot FILLED → bot
             .formParam(
                     // honeypot FILLED → bot
-            "website",
+                    "website",
                     "http://spam.example")
             .when()
             .post("/bob/confirm-type")

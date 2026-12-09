@@ -63,7 +63,7 @@ class AdminMeetingTypeFormTest {
             // blank -> server generates
             .formParam(
                     // blank -> server generates
-            "slug",
+                    "slug",
                     "")
             .formParam("durationMinutes", "30")
             .formParam("minNoticeMinutes", "0")
@@ -300,7 +300,7 @@ class AdminMeetingTypeFormTest {
             // crafted/garbage input, must not 500
             .formParam(
                     // crafted/garbage input, must not 500
-            "overrideDate",
+                    "overrideDate",
                     "not-a-date")
             .formParam("windowStart", "09:00")
             .formParam("windowEnd", "11:00")

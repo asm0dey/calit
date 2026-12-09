@@ -382,7 +382,7 @@ public class PublicResource {
                 // per-identity: never cached and replayed
                 .header(
                         // per-identity: never cached and replayed
-                HttpHeaders.CACHE_CONTROL,
+                        HttpHeaders.CACHE_CONTROL,
                         "no-store")
                 .build();
         }
@@ -803,24 +803,25 @@ public class PublicResource {
         // flag (type.requiresApproval) + locationType/locationDetail are read off `type`
         // directly in the template for the button wording + location line.
         String bookTitle = m.pub_book_title_prefix() + " " + type.name;
-        return Templates.book(
-                bookTitle,
-                // keeps the form posting back to the alias URL it was reached at
-                target.urlUser().username,
-                type,
-                byDate,
-                fields,
-                durationChoice,
-                error,
-                new Chrome(Layout.tzBar(m), Layout.TZ_SCRIPT, Layout.CALENDAR_SCRIPT),
-                new Captcha(captchaProviderConfig.provider(), turnstileSiteKey()),
-                writeTargets.mintsMeet(type.ownerId, type),
-                target.settings().ownerName,
-                "",
-                og,
-                links,
-                picker
-        );
+        return Templates
+            .book(
+                    bookTitle,
+                    // keeps the form posting back to the alias URL it was reached at
+                    target.urlUser().username,
+                    type,
+                    byDate,
+                    fields,
+                    durationChoice,
+                    error,
+                    new Chrome(Layout.tzBar(m), Layout.TZ_SCRIPT, Layout.CALENDAR_SCRIPT),
+                    new Captcha(captchaProviderConfig.provider(), turnstileSiteKey()),
+                    writeTargets.mintsMeet(type.ownerId, type),
+                    target.settings().ownerName,
+                    "",
+                    og,
+                    links,
+                    picker
+            );
     }
 
     private static String setStatus(AppMessages m, int n, int min, int max) {
@@ -1442,7 +1443,7 @@ public class PublicResource {
             // personal data: never kept by a shared cache
             .header(
                     // personal data: never kept by a shared cache
-            HttpHeaders.CACHE_CONTROL,
+                    HttpHeaders.CACHE_CONTROL,
                     "no-store")
             .build();
     }

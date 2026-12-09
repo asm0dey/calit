@@ -74,7 +74,7 @@ class AdminMeetingTypeDetailTest {
             // blank -> regenerate from name
             .formParam(
                     // blank -> regenerate from name
-            "slug",
+                    "slug",
                     "")
             .formParam("durationMinutes", "45")
             .formParam("bufferBeforeMinutes", "5")
